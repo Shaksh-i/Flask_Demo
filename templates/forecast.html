@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>5-Day Forecast</h2>
+<form method="POST">
+  <input type="text" name="city" placeholder="Enter city name" required>
+  <button type="submit">Get Forecast</button>
+</form>
+
+{% if forecast %}
+  <table border="1">
+    <tr><th>Date</th><th>Min Temp</th><th>Max Temp</th><th>Description</th></tr>
+    {% for day in forecast %}
+      <tr>
+        <td>{{ day.date }}</td>
+        <td>{{ day.temp_min }} °C</td>
+        <td>{{ day.temp_max }} °C</td>
+        <td>{{ day.desc }}</td>
+      </tr>
+    {% endfor %}
+  </table>
+{% endif %}
+{% endblock %}
